@@ -1,0 +1,44 @@
+/* Minimal fallback CSS to constrain logo and ensure the map is visible when Tailwind assets are missing */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background-color: #f3f4f6; /* Tailwind gray-100 */
+}
+/* Constrain the logo SVG to a reasonable size */
+nav .shrink-0 svg {
+  height: 48px;
+  width: auto;
+  display: block;
+}
+/* Basic container styles so the layout remains readable */
+.bg-white { background-color: #ffffff; }
+.rounded-lg { border-radius: 0.5rem; }
+.shadow { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+.p-4 { padding: 1rem; }
+.p-6 { padding: 1.5rem; }
+.max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.text-sm { font-size: 0.875rem; }
+.text-gray-600 { color: #4b5563; }
+.text-blue-800 { color: #1e40af; }
+.text-blue-600 { color: #2563eb; }
+/* Ensure the map container has height without Tailwind utilities */
+#map { height: 600px; }
+/* Simple responsive grid fallback */
+.grid { display: block; }
+@media (min-width: 768px) {
+  .md\:grid-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .md\:grid-cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+}
+/* Buttons */
+button { cursor: pointer; }
+button[disabled] { opacity: 0.6; cursor: not-allowed; }
+
+/* Utility: center buttons */
+.flex { display: flex; }
+.items-end { align-items: flex-end; }
+.justify-between { justify-content: space-between; }
+
+/* Small fix for selected ecole card so it isn't full width in fallback */
+.selected-ecole-card { max-width: 900px; margin: 0 auto; }
